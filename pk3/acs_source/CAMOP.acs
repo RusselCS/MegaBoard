@@ -1,0 +1,41 @@
+#library "CAMOP.acs"
+
+#include "zcommon.acs"
+#include "SHRTFUNC.acs"
+
+int CAM_TID = -1;
+
+script " board_camop_newtid" (void)
+{
+    CAM_TID = CallACS0("core_uniquetid");
+    Thing_ChangeTID(0, CAM_TID);
+    ACS_NamedExecuteWithResult(" board_camop_settid_client", CAM_TID);
+}
+
+script " board_camop_settid_client" (int tid) CLIENTSIDE
+{
+    CAM_TID = tid;
+}
+
+script " board_camop_enforce_camera" ENTER CLIENTSIDE
+{
+    int pln;
+    while(true) {
+        pln = PlayerNumber();
+        if(pln < 0) terminate;
+        if(ClassifyActor(0) == ACTOR_NONE) terminate;
+        if(ClassifyActor(0) & ACTOR_WORLD) terminate;
+
+        if(CAM_TID == -1) {
+            delay(1);
+            continue;
+        }
+
+        SetActivator(0, AAPTR_PLAYER_GETCAMERA);
+        if(ActivatorTID() != CAM_TID)
+            ChangeCamera(CAM_TID, 0, 0);
+        SetActivatorToPlayer(pln);
+        delay(1);
+    }
+}
+

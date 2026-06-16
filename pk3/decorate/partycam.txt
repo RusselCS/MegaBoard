@@ -1,0 +1,24 @@
+actor PartyCamera
+{
+    +MISSILE
+    +SHOOTABLE
+    mass 999999
+    +DONTBLAST
+    Health 120
+    +NOGRAVITY
+    +NOPAIN
+    height 32
+    radius 32
+    +NOTARGETSWITCH
+    painchance 256
+    var int user_mode;
+    States
+    {
+        Spawn:
+            VBOY A 35
+            VBOY A 1 A_FaceTarget(0,0)
+            VBOY A 0 nodelay ACS_NamedExecuteWithResult(" board_camop_newtid")
+            VBOY A 1
+            wait
+    }
+}

@@ -1,0 +1,6 @@
+// Script wrappers
+function int CallACS0(str scr) { return CallACS4(scr, 0, 0, 0, 0); }
+function int CallACS1(str scr, int a1) { return CallACS4(scr, a1, 0, 0, 0); }
+function int CallACS2(str scr, int a1, int a2) { return CallACS4(scr, a1, a2, 0, 0); }
+function int CallACS3(str scr, int a1, int a2, int a3) { return CallACS4(scr, a1, a2, a3, 0); }
+function int CallACS4(str scr, int a1, int a2, int a3, int a4) { return ACS_NamedExecuteWithResult(scr, a1, a2, a3, a4); }
